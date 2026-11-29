@@ -24,15 +24,19 @@ echo 'Merge...'
 
 . $cix/git/merge.sh --src_commit "${VCS_SRC_COMMIT}"
 
-echo 'Commit...'
-
-. $cix/java/lib/commit.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_branch "${VCS_DST_BRANCH}"
-
 #
 
 echo 'Assemble...'
 
 . $cix/java/lib/assemble.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --build_variant 'unstable'
+
+#
+
+echo 'Commit...'
+
+. $cix/java/lib/commit.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_branch "${VCS_DST_BRANCH}"
+
+#
 
 echo 'Checks...'
 
