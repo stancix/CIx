@@ -57,11 +57,8 @@ CIX_RESULT_COMMIT="$(yq -Mer '.sha' "${SUBJECT}" 2> /dev/null)" \
 CIX_REP_OWNER_URL="https://github.com/${CIX_REP_OWNER}"
 CIX_REP_URL="https://github.com/${CIX_REP_OWNER}/${CIX_REP_NAME}"
 
-SUBJECT="${CIX_SHARED}/gh_${CIX_BUILD_VERSION}_release.json"
-. $checks/files/not_empty.sh "${SUBJECT}"
-
-CIX_RELEASE_URL="$(yq -Mer '.html_url' "${SUBJECT}")" \
- || . $checks/fail.sh 'Get release url error!'
+SUBJECT="${CIX_SHARED}/gh_${CIX_BUILD_VERSION}_release.json" # todo [Release](${RELEASE_URL})
+MVN_URL='https://central.sonatype.com/repository/maven-snapshots' # todo [Maven](${MVN_REP}/maven-metadata.xml)
 
 #
 
@@ -78,7 +75,7 @@ CIX_MESSAGE="[${CIX_REP_OWNER}](${CIX_REP_OWNER_URL}) / [${CIX_REP_NAME}](${CIX_
 \`| *\` [${CIX_SRC_COMMIT::7}](${CIX_SRC_URL})
 \`*\` [${CIX_DST_COMMIT::7}](${CIX_DST_URL})
 
-\`${CIX_BUILD_VERSION}\` / [Release](${CIX_RELEASE_URL}) / [Changes](${CIX_CHANGES_URL}) / [Artifact](${CIX_ARTIFACT_URL})"
+\`${CIX_BUILD_VERSION}\` / / [Changes](${CIX_CHANGES_URL}) / [Artifact](${CIX_ARTIFACT_URL})"
 
 SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
 . $checks/files/not_empty.sh "${SUBJECT}"
