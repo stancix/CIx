@@ -26,7 +26,10 @@ echo 'Merge...'
 
 #
 
-# .../java/lib/unstable/assemble.sh
+echo 'Assemble...'
+
+. $cix/java/lib/assemble.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --build_variant 'unstable' --signing_alias "${SIGNING_ALIAS}"
+
 # .../java/lib/commit.sh
 # .../java/lib/unstable/check.sh
 
