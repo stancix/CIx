@@ -40,10 +40,10 @@ CIX_POM_PATH="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSI
 
 CIX_MVN_URL='https://central.sonatype.com/repository/maven-snapshots'
 
-mvn deploy:deploy-file \
+MVN_PASSWORD="${!CIX_SNAPSHOT_PASSWORD_SRC}" \
+ mvn deploy:deploy-file \
  -DrepositoryId='central-portal-snapshots' \
  -Drepo.username="${CIX_SNAPSHOT_USER}" \
- -Drepo.password="${!CIX_SNAPSHOT_PASSWORD_SRC}" \
  -Durl="${CIX_MVN_URL}" \
  -Dfile="${CIX_ARTIFACT_PATH}" \
  -Dsources="${CIX_SOURCES_PATH}" \
