@@ -1,8 +1,12 @@
 #!/usr/local/bin/bash
 
+#
+
 echo 'Check rates...'
 
 . $cix/gh/check_rates.sh
+
+#
 
 echo 'Init...'
 
@@ -19,5 +23,20 @@ echo 'Config...'
 echo 'Merge...'
 
 . $cix/git/merge.sh --src_commit "${VCS_SRC_COMMIT}"
+
+#
+
+# .../java/lib/unstable/assemble.sh
+# .../java/lib/commit.sh
+# .../java/lib/unstable/check.sh
+
+#
+
+# .../gh/push.sh
+# .../java/lib/unstable/mvn/deploy.sh
+# .../java/lib/unstable/gh/release.sh
+# .../java/lib/unstable/message.sh
+
+#
 
 echo 'Not implemented!' >&2; exit 1 # todo
