@@ -3,7 +3,6 @@
 unset CIX_REP_OWNER
 unset CIX_REP_NAME
 unset CIX_BUILD_VARIANT
-unset CIX_SIGNING_ALIAS
 
 while [[ $# -gt 0 ]]; do
  . $checks/ints/gt.sh $# 1 'Wrong flags!'
@@ -14,13 +13,11 @@ while [[ $# -gt 0 ]]; do
    CIX_REP_NAME="$2"; shift 2;;
   '--build_variant') [[ -v CIX_BUILD_VARIANT ]] && . $checks/fail.sh "\"$1\" already used!"
    CIX_BUILD_VARIANT="$2"; shift 2;;
-  '--signing_alias') [[ -v CIX_SIGNING_ALIAS ]] && . $checks/fail.sh "\"$1\" already used!"
-   CIX_SIGNING_ALIAS="$2"; shift 2;;
   *) . $checks/fail.sh "\"$1\" is not supported!";;
  esac
 done
 
-. $checks/strings/require.sh CIX_REP_OWNER CIX_REP_NAME CIX_BUILD_VARIANT CIX_SIGNING_ALIAS
+. $checks/strings/require.sh CIX_REP_OWNER CIX_REP_NAME CIX_BUILD_VARIANT
 
 #
     gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Metadata" \
@@ -29,6 +26,19 @@ done
  && gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Source" \
  && gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Pom" \
  || . $checks/fail.sh "Assemble \"${CIX_BUILD_VARIANT}\" error!"
+
+#
+
+SUBJECT="${CIX_WORKDIR}/lib/build/yml/metadata.yml"
+. $checks/files/not_empty.sh "${SUBJECT}"
+
+ACTUAL_REP_OWNER="$(yq -Mer '.repository.owner' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get repository owner error!'
+. $checks/strings/eq.sh "${ACTUAL_REP_OWNER}" "${CIX_REP_OWNER}" 'Wrong repository owner!'
+
+ACTUAL_REP_NAME="$(yq -Mer '.repository.name' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get repository name error!'
+. $checks/strings/eq.sh "${ACTUAL_REP_NAME}" "${CIX_REP_NAME}" 'Wrong repository name!'
 
 #
 
@@ -43,13 +53,13 @@ CIX_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
 
 #
 
-SUBJECT="${CIX_WORKDIR}/lib/build/yml/metadata.yml"
-. $checks/files/not_empty.sh "${SUBJECT}"
-
 SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_VERSION}.jar"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
 SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_VERSION}-sources.jar"
+. $checks/files/not_empty.sh "${SUBJECT}"
+
+SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_VERSION}.pom"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
 #
