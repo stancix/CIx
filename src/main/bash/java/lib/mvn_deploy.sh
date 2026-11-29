@@ -48,8 +48,6 @@ mvn deploy:deploy-file \
  -Dfile="${CIX_ARTIFACT_PATH}" \
  -Dsources="${CIX_SOURCES_PATH}" \
  -DpomFile="${CIX_POM_PATH}" \
- || . $checks/fail.sh "Deploy \"${CIX_BUILD_VARIANT}\" error!"
-
-echo 'Not implemented!' >&2; exit 1 # todo
+ || . $checks/fail.sh "Deploy \"${CIX_ARTIFACT_PATH}\" error!"
 
 #
