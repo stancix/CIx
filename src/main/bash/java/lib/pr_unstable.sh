@@ -34,9 +34,9 @@ echo 'Commit...'
 
 . $cix/java/lib/commit.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_branch "${VCS_DST_BRANCH}"
 
-#
-# .../java/lib/unstable/check.sh
-#
+echo 'Checks...'
+
+. $cix/java/lib/checks.sh --build_variant 'unstable'
 
 echo 'Push...'
 

@@ -20,6 +20,7 @@ done
 . $checks/strings/require.sh CIX_REP_OWNER CIX_REP_NAME CIX_BUILD_VARIANT
 
 #
+
     gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Metadata" \
  && gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}MavenMetadata" \
  && gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Jar" \
@@ -40,6 +41,9 @@ ACTUAL_REP_NAME="$(yq -Mer '.repository.name' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get repository name error!'
 . $checks/strings/eq.sh "${ACTUAL_REP_NAME}" "${CIX_REP_NAME}" 'Wrong repository name!'
 
+ACTUAL_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get version error!'
+
 #
 
 SUBJECT="${CIX_WORKDIR}/lib/build/yml/maven_metadata.yml"
@@ -47,9 +51,11 @@ SUBJECT="${CIX_WORKDIR}/lib/build/yml/maven_metadata.yml"
 
 CIX_ARTIFACT_ID="$(yq -Mer '.repository.artifactId' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get artifact ID error!'
+. $checks/strings/eq.sh "${ACTUAL_REP_NAME}" "${CIX_ARTIFACT_ID}" 'Wrong artifact ID!'
 
 CIX_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
+. $checks/strings/eq.sh "${ACTUAL_BUILD_VERSION}" "${CIX_BUILD_VERSION}" 'Wrong version!'
 
 #
 
