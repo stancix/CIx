@@ -46,7 +46,10 @@ echo 'Push...'
 
 #
 
-# .../java/lib/unstable/mvn/deploy.sh
+echo 'Deploy...'
+
+. $cix/java/lib/mvn_deploy.sh
+
 # .../java/lib/unstable/gh/release.sh
 
 #
