@@ -50,7 +50,7 @@ CIX_GPG_UIDS="$(gpg --homedir "${CIX_SHARED}/.gnupg" --list-keys --quiet --keyid
 
 #
 
-git -C "${CIX_WORKDIR}" config gpg.program '/usr/local/bin/gpgloopback.sh' \
+git -C "${CIX_WORKDIR}" config gpg.program '/usr/local/bin/gpg_loopback.sh' \
  || . $checks/fail.sh 'Git config GPG program error!'
 
 git -C "${CIX_WORKDIR}" config user.signingkey "${CIX_WORKER_KEY_ID}" \
