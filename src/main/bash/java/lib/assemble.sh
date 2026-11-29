@@ -48,18 +48,18 @@ SUBJECT="${CIX_WORKDIR}/lib/build/yml/maven_metadata.yml"
 CIX_ARTIFACT_ID="$(yq -Mer '.repository.artifactId' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get artifact ID error!'
 
-CIX_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
+CIX_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
 
 #
 
-SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_VERSION}.jar"
+SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
-SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_VERSION}-sources.jar"
+SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}-sources.jar"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
-SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_VERSION}.pom"
+SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.pom"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
 #

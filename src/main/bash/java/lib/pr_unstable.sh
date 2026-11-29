@@ -30,12 +30,20 @@ echo 'Assemble...'
 
 . $cix/java/lib/assemble.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --build_variant 'unstable'
 
-# .../java/lib/commit.sh
+echo 'Commit...'
+
+. $cix/java/lib/commit.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_branch "${VCS_DST_BRANCH}"
+
+#
 # .../java/lib/unstable/check.sh
+#
+
+echo 'Push...'
+
+. $cix/gh/push.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --worker_pat_src GH_WORKER_PAT
 
 #
 
-# .../gh/push.sh
 # .../java/lib/unstable/mvn/deploy.sh
 # .../java/lib/unstable/gh/release.sh
 # .../java/lib/unstable/message.sh
