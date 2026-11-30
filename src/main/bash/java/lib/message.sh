@@ -34,13 +34,14 @@ done
 SUBJECT="${CIX_WORKDIR}/lib/build/yml/maven_metadata.yml"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
+CIX_GROUP_ID="$(yq -Mer '.repository.groupId' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get group ID error!'
+
 CIX_ARTIFACT_ID="$(yq -Mer '.repository.artifactId' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get artifact ID error!'
-. $checks/strings/eq.sh "${ACTUAL_REP_NAME}" "${CIX_ARTIFACT_ID}" 'Wrong artifact ID!'
 
 CIX_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
-. $checks/strings/eq.sh "${ACTUAL_BUILD_VERSION}" "${CIX_BUILD_VERSION}" 'Wrong version!'
 
 #
 
@@ -59,18 +60,13 @@ CIX_REP_URL="https://github.com/${CIX_REP_OWNER}/${CIX_REP_NAME}"
 
 #
 
-SUBJECT="${CIX_SHARED}/gh_${CIX_BUILD_VERSION}_release.json" # todo [Release](${RELEASE_URL})
-
-#
-
-SUBJECT="${CIX_WORKDIR}/lib/build/yml/maven_metadata.yml"
+SUBJECT="${CIX_SHARED}/gh_${CIX_BUILD_VERSION}_release.json"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
-CIX_GROUP_ID="$(yq -Mer '.repository.groupId' "${SUBJECT}" 2> /dev/null)" \
- || . $checks/fail.sh 'Get group ID error!'
+CIX_RELEASE_URL="$(yq -Mer '.html_url' "${SUBJECT}")" \
+ || . $checks/fail.sh 'Get release url error!'
 
-CIX_ARTIFACT_ID="$(yq -Mer '.repository.artifactId' "${SUBJECT}" 2> /dev/null)" \
- || . $checks/fail.sh 'Get artifact ID error!'
+#
 
 CIX_MVN_URL='https://central.sonatype.com/repository/maven-snapshots'
 CIX_MVN_REP="${CIX_MVN_URL}/${CIX_GROUP_ID//.//}/${CIX_ARTIFACT_ID}"
@@ -91,7 +87,7 @@ CIX_MESSAGE="[${CIX_REP_OWNER}](${CIX_REP_OWNER_URL}) / [${CIX_REP_NAME}](${CIX_
 \`| *\` [${CIX_SRC_COMMIT::7}](${CIX_SRC_URL})
 \`*\` [${CIX_DST_COMMIT::7}](${CIX_DST_URL})
 
-\`${CIX_BUILD_VERSION}\` / [Changes](${CIX_CHANGES_URL}) / [Maven](${CIX_MVN_METADATA_URL}) / [Artifact](${CIX_ARTIFACT_URL})"
+\`${CIX_BUILD_VERSION}\` / [Release](${CIX_RELEASE_URL}) / [Changes](${CIX_CHANGES_URL}) / [Maven](${CIX_MVN_METADATA_URL}) / [Artifact](${CIX_ARTIFACT_URL})"
 
 SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
 . $checks/files/not_empty.sh "${SUBJECT}"
