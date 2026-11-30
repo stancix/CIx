@@ -3,6 +3,7 @@
 unset CIX_DST_COMMIT
 unset CIX_REP_NAME
 unset CIX_REP_OWNER
+unset CIX_SIGNING_PASSWORD_SRC
 unset CIX_WORKER_PAT_SRC
 
 while [[ $# -gt 0 ]]; do
@@ -14,13 +15,15 @@ while [[ $# -gt 0 ]]; do
    CIX_REP_NAME="$2"; shift 2;;
   '--rep_owner') [[ -v CIX_REP_OWNER ]] && . $checks/fail.sh "\"$1\" already used!"
    CIX_REP_OWNER="$2"; shift 2;;
+  '--signing_password_src') [[ -v CIX_SIGNING_PASSWORD_SRC ]] && . $checks/fail.sh "\"$1\" already used!"
+   CIX_SIGNING_PASSWORD_SRC="$2"; shift 2;;
   '--worker_pat_src') [[ -v CIX_WORKER_PAT_SRC ]] && . $checks/fail.sh "\"$1\" already used!"
    CIX_WORKER_PAT_SRC="$2"; shift 2;;
   *) . $checks/fail.sh "\"$1\" is not supported!";;
  esac
 done
 
-. $checks/strings/require.sh CIX_DST_COMMIT CIX_REP_NAME CIX_REP_OWNER CIX_WORKER_PAT_SRC
+. $checks/strings/require.sh CIX_DST_COMMIT CIX_REP_NAME CIX_REP_OWNER CIX_SIGNING_PASSWORD_SRC CIX_WORKER_PAT_SRC
 
 #
 
@@ -35,6 +38,17 @@ CIX_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
 
 #
 
+SUBJECT="${CIX_WORKDIR}/lib/build/yml/metadata.yml"
+. $checks/files/not_empty.sh "${SUBJECT}"
+
+CIX_SIGNING_GROUP="$(yq -Mer -p=yml -o=json '.signing.group' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get signing group error!'
+
+CIX_SIGNING_ALIAS="$(yq -Mer -p=yml -o=json '.signing.alias' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get signing alias error!'
+
+#
+
 SUBJECT="${CIX_SHARED}/gh_commit.json"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
@@ -43,14 +57,27 @@ CIX_RESULT_COMMIT="$(yq -Mer '.sha' "${SUBJECT}" 2> /dev/null)" \
 
 #
 
-# todo public key
-# todo sig
-# todo tsa
+echo 'Get public key...'
+
+CIX_PUBLIC_KEY="${CIX_SHARED}/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub"
+. $ghx/pages/file.sh "${CIX_SIGNING_GROUP}" "src/main/res/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub" "${CIX_PUBLIC_KEY}"
+
+CIX_KEYSTORE="${CIX_SHARED}/${CIX_SIGNING_ALIAS}.pkcs12"
+CIX_PRIVATE_KEY="${CIX_SHARED}/${CIX_SIGNING_ALIAS}.key"
+. $secrets/pkcs12/key.sh "${CIX_KEYSTORE}" "${CIX_PRIVATE_KEY}" "${CIX_SIGNING_PASSWORD_SRC}"
+
+CIX_CRT="${CIX_SHARED}/${CIX_SIGNING_ALIAS}.crt"
+. $secrets/pkcs12/crt.sh "${CIX_KEYSTORE}" "${CIX_CRT}" "${CIX_SIGNING_PASSWORD_SRC}"
+. $secrets/x509/valid.sh "${CIX_CRT}"
+
+SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
+. $secrets/signing/sign.sh "${SUBJECT}" "${SUBJECT}.sig" "${CIX_PRIVATE_KEY}" 'sha256' "${CIX_SIGNING_PASSWORD_SRC}"
+. $secrets/signing/verify.sh "${SUBJECT}" "${SUBJECT}.sig" "${CIX_PUBLIC_KEY}" 'sha256'
+. $hashes/sha256.sh "${SUBJECT}" "${SUBJECT}.sha256"
 
 #
 
-SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
-. $hashes/sha256.sh "${SUBJECT}" "${SUBJECT}.sha256"
+# todo tsa
 
 #
 
@@ -90,7 +117,10 @@ rm "${CIX_UPLOAD_DST}"
 . $ghx/releases/upload.sh "${CIX_REP_OWNER}" "${CIX_REP_NAME}" "${CIX_WORKER_PAT_SRC}" "${CIX_RELEASE_ID}" \
  "${CIX_ASSET_PATH}.sha256" "${CIX_ASSET_NAME}.sha256" "${CIX_UPLOAD_DST}"
 
-# todo upload sig
+rm "${CIX_UPLOAD_DST}"
+. $ghx/releases/upload.sh "${CIX_REP_OWNER}" "${CIX_REP_NAME}" "${CIX_WORKER_PAT_SRC}" "${CIX_RELEASE_ID}" \
+ "${CIX_ASSET_PATH}.sig" "${CIX_ASSET_NAME}.sig" "${CIX_UPLOAD_DST}"
+
 # todo upload tsa
 
 #
