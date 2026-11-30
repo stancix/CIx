@@ -122,5 +122,6 @@ rm "${CIX_UPLOAD_DST}"
  "${CIX_ASSET_PATH}.sig" "${CIX_ASSET_NAME}.sig" "${CIX_UPLOAD_DST}"
 
 # todo upload tsa
+# todo upload sources
 
 #
