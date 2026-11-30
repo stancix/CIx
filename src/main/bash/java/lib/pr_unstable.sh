@@ -54,7 +54,9 @@ echo 'Deploy...'
 
 . $cix/java/lib/mvn_deploy.sh --user "${MVN_SNAPSHOT_USER}" --password_src MVN_SNAPSHOT_PASSWORD
 
-# .../java/lib/unstable/gh/release.sh
+echo 'Release...'
+
+. $cix/java/lib/gh_release.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_commit "${VCS_DST_COMMIT}" --worker_pat_src GH_WORKER_PAT
 
 #
 
