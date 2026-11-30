@@ -77,6 +77,12 @@ SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.j
 
 #
 
+jarsigner -keystore "${CIX_KEYSTORE}" -keypass "${!CIX_SIGNING_PASSWORD_SRC}" -storepass "${!CIX_SIGNING_PASSWORD_SRC}" \
+ -sigalg SHA512withEC -digestalg SHA-512 "${SUBJECT}" "${CIX_SIGNING_ALIAS}" 2> /dev/null \
+ || . $checks/fail.sh "Sign \"${SUBJECT}\" error!"
+
+# todo secrets sing jar
+# todo secrets sing jar check
 # todo tsa
 
 #
