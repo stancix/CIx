@@ -28,7 +28,8 @@ echo 'Merge...'
 
 echo 'Assemble...'
 
-. $cix/java/lib/assemble.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --build_variant 'unstable' --signing_password_src SIGNING_PASSWORD
+. $cix/java/lib/assemble.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --build_variant 'unstable'
+. $cix/java/lib/jar_sign.sh --signing_password_src SIGNING_PASSWORD
 
 #
 
