@@ -24,14 +24,11 @@ done
 
 #
 
-SUBJECT="${CIX_WORKDIR}/lib/build/yml/metadata.yml"
+SUBJECT="${CIX_WORKDIR}/lib/build/yml/maven_metadata.yml"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
-CIX_REP_OWNER="$(yq -Mer '.repository.owner' "${SUBJECT}" 2> /dev/null)" \
- || . $checks/fail.sh 'Get repository owner error!'
-
-CIX_REP_NAME="$(yq -Mer '.repository.name' "${SUBJECT}" 2> /dev/null)" \
- || . $checks/fail.sh 'Get repository name error!'
+CIX_ARTIFACT_ID="$(yq -Mer '.repository.artifactId' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get artifact ID error!'
 
 CIX_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
