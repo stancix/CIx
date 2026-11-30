@@ -41,8 +41,12 @@ ACTUAL_REP_NAME="$(yq -Mer '.repository.name' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get repository name error!'
 . $checks/strings/eq.sh "${ACTUAL_REP_NAME}" "${CIX_REP_NAME}" 'Wrong repository name!'
 
-ACTUAL_BUILD_VERSION="$(yq -Mer '.version' "${SUBJECT}" 2> /dev/null)" \
- || . $checks/fail.sh 'Get version error!'
+ACTUAL_BUILD_VARIANT="$(yq -Mer '.build.variant' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get build variant error!'
+. $checks/strings/eq.sh "${ACTUAL_BUILD_VARIANT}" "${CIX_BUILD_VARIANT}" 'Wrong build variant!'
+
+ACTUAL_BUILD_VERSION="$(yq -Mer '.build.version' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get build version error!'
 
 #
 
