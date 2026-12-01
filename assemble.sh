@@ -2,7 +2,7 @@
 
 REP_OWNER='stancix'
 REP_NAME='CIx'
-VERSION_NAME='0.4.6'
+VERSION_NAME='0.4.7'
 SIGNING_GROUP='stanprojects'
 
 unset BUILD_VARIANT
