@@ -14,7 +14,7 @@ echo 'Init...'
 
 echo 'Checkout...'
 
-. $cix/git/checkout.sh --src_commit "${VCS_SRC_COMMIT}" --dst_branch "${VCS_DST_BRANCH}"
+. $cix/git/checkout.sh --dst_branch "${VCS_DST_BRANCH}" --dst_commit "${VCS_DST_COMMIT}" --src_commit "${VCS_SRC_COMMIT}"
 
 echo 'Config...'
 
