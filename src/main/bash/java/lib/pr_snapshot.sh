@@ -45,6 +45,24 @@ echo 'Checks...'
 
 #
 
-echo 'Not implemented!' >&2; exit 1 # todo
+echo 'Push...'
+
+. $cix/gh/push.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --worker_pat_src GH_WORKER_PAT
+
+#
+
+echo 'Deploy...'
+
+. $cix/java/lib/mvn_deploy.sh --user "${MVN_SNAPSHOT_USER}" --password_src MVN_SNAPSHOT_PASSWORD
+
+echo 'Release...'
+
+. $cix/java/lib/gh_release.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_commit "${VCS_DST_COMMIT}" --worker_pat_src GH_WORKER_PAT --signing_password_src SIGNING_PASSWORD
+
+#
+
+echo 'Message...'
+
+. $cix/java/lib/message.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --src_commit "${VCS_SRC_COMMIT}" --dst_commit "${VCS_DST_COMMIT}" --bot_id "${WORKER_BOT_ID}" --bot_secret_src WORKER_BOT_SECRET --chat_id "${WORKER_CHAT_ID}"
 
 #
