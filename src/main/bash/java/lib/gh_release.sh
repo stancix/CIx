@@ -126,8 +126,8 @@ SUBJECT="${CIX_SHARED}/gh_${CIX_BUILD_VERSION}_release.json"
 CIX_RELEASE_ID="$(yq -Mer '.id' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get release ID error!'
 
-CIX_ASSET_PATH="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
 CIX_ASSET_NAME="${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar"
+CIX_ASSET_PATH="${CIX_WORKDIR}/lib/build/libs/${CIX_ASSET_NAME}"
 CIX_UPLOAD_DST="$(mktemp)"
 
 rm "${CIX_UPLOAD_DST}"
@@ -146,6 +146,11 @@ rm "${CIX_UPLOAD_DST}"
 . $ghx/releases/upload.sh "${CIX_REP_OWNER}" "${CIX_REP_NAME}" "${CIX_WORKER_PAT_SRC}" "${CIX_RELEASE_ID}" \
  "${CIX_ASSET_PATH}.sig.tsr" "${CIX_ASSET_NAME}.sig.tsr" "${CIX_UPLOAD_DST}"
 
-# todo upload sources
+CIX_ASSET_NAME="${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}-sources.jar"
+CIX_ASSET_PATH="${CIX_WORKDIR}/lib/build/libs/${CIX_ASSET_NAME}"
+
+rm "${CIX_UPLOAD_DST}"
+. $ghx/releases/upload.sh "${CIX_REP_OWNER}" "${CIX_REP_NAME}" "${CIX_WORKER_PAT_SRC}" "${CIX_RELEASE_ID}" \
+ "${CIX_ASSET_PATH}" "${CIX_ASSET_NAME}" "${CIX_UPLOAD_DST}"
 
 #
