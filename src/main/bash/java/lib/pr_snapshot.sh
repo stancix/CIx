@@ -39,6 +39,12 @@ echo 'Commit...'
 
 #
 
+echo 'Checks...'
+
+. $cix/java/lib/checks_snapshot.sh
+
+#
+
 echo 'Not implemented!' >&2; exit 1 # todo
 
 #

@@ -1,20 +1,15 @@
 #!/usr/local/bin/bash
 
-unset CIX_BUILD_VARIANT
-
-while [[ $# -gt 0 ]]; do
- . $checks/ints/gt.sh $# 1 'Wrong flags!'
- case "$1" in
-  '--build_variant') [[ -v CIX_BUILD_VARIANT ]] && . $checks/fail.sh "\"$1\" already used!"
-   CIX_BUILD_VARIANT="$2"; shift 2;;
-  *) . $checks/fail.sh "\"$1\" is not supported!";;
- esac
-done
-
-. $checks/strings/require.sh CIX_BUILD_VARIANT
+CIX_BUILD_VARIANT='snapshot'
 
 #
 
-echo 'Not implemented!' >&2; exit 1 # todo
+    gradle --project-dir "${CIX_WORKDIR}" 'checkLicense' \
+ && gradle --project-dir "${CIX_WORKDIR}" 'checkCodeStyle' \
+ && gradle --project-dir "${CIX_WORKDIR}" "lib:check${CIX_BUILD_VARIANT^}Readme" \
+ && gradle --project-dir "${CIX_WORKDIR}" 'lib:checkUnitTest' \
+ && gradle --project-dir "${CIX_WORKDIR}" "lib:check${CIX_BUILD_VARIANT^}Coverage" \
+ && gradle --project-dir "${CIX_WORKDIR}" 'lib:checkCodeQuality' \
+ || . $checks/fail.sh "Checks \"${CIX_BUILD_VARIANT}\" error!"
 
 #
