@@ -70,8 +70,8 @@ build:
  variant: '${BUILD_VARIANT}'
  version: '${BUILD_VERSION}'
 signing:
- group: '${SIGNING_GROUP}'
  alias: '${SIGNING_ALIAS}'
+ group: '${SIGNING_GROUP}'
 " > "${SUBJECT}"
 
 if [[ ! -s "${BUILD_WORKDIR}/LICENSE" ]]; then
