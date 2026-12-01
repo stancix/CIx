@@ -1,9 +1,9 @@
 #!/usr/local/bin/bash
 
-REP_GROUP='stanprojects'
 REP_OWNER='stancix'
 REP_NAME='CIx'
-VERSION_NAME='0.4.4'
+VERSION_NAME='0.4.7'
+SIGNING_GROUP='stanprojects'
 
 unset BUILD_VARIANT
 unset BUILD_WORKDIR
@@ -64,7 +64,6 @@ mkdir -p "${BUILD_WORKDIR}/build/yml/"
 SUBJECT="${BUILD_WORKDIR}/build/yml/metadata.yml"
 echo "\
 repository:
- group: '${REP_GROUP}'
  owner: '${REP_OWNER}'
  name: '${REP_NAME}'
 build:
@@ -72,6 +71,7 @@ build:
  version: '${BUILD_VERSION}'
 signing:
  alias: '${SIGNING_ALIAS}'
+ group: '${SIGNING_GROUP}'
 " > "${SUBJECT}"
 
 if [[ ! -s "${BUILD_WORKDIR}/LICENSE" ]]; then

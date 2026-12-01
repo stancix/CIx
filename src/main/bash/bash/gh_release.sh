@@ -31,8 +31,8 @@ done
 SUBJECT="${CIX_WORKDIR}/build/yml/metadata.yml"
 . $checks/files/not_empty.sh "${SUBJECT}"
 
-CIX_REP_GROUP="$(yq -Mer -p=yml -o=json '.repository.group' "${SUBJECT}" 2> /dev/null)" \
- || . $checks/fail.sh 'Get rep group error!'
+CIX_SIGNING_GROUP="$(yq -Mer -p=yml -o=json '.signing.group' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get signing group error!'
 
 CIX_BUILD_VERSION="$(yq -Mer -p=yml -o=json '.build.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
@@ -49,8 +49,8 @@ CIX_RESULT_COMMIT="$(yq -Mer '.sha' "${SUBJECT}" 2> /dev/null)" \
 
 echo 'Get public key...'
 
-CIX_PUBLIC_KEY="${CIX_SHARED}/${CIX_REP_GROUP}_${CIX_SIGNING_ALIAS}.pub"
-. $ghx/pages/file.sh "${CIX_REP_GROUP}" "src/main/res/${CIX_REP_GROUP}_${CIX_SIGNING_ALIAS}.pub" "${CIX_PUBLIC_KEY}"
+CIX_PUBLIC_KEY="${CIX_SHARED}/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub"
+. $ghx/pages/file.sh "${CIX_SIGNING_GROUP}" "src/main/res/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub" "${CIX_PUBLIC_KEY}"
 
 CIX_KEYSTORE="${CIX_SHARED}/${CIX_SIGNING_ALIAS}.pkcs12"
 CIX_PRIVATE_KEY="${CIX_SHARED}/${CIX_SIGNING_ALIAS}.key"
