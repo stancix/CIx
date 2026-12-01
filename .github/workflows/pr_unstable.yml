@@ -10,7 +10,7 @@ jobs:
       image: docker.io/kepocnhh/cix-bash-amd64@sha256:11571b7aa6992a01a6cf1c9e3862b517959c7ba19452ed6715d9fbab9bcb64bb
     defaults:
       run:
-        working-directory: /.cix/workdir
+        working-directory: /home/worker/.local/src/cix
     env:
       BUILD_VARIANT: 'unstable'
       GH_WORKER_PAT: '${{secrets.GH_WORKER_PAT}}'
