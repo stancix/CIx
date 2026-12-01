@@ -41,7 +41,7 @@ echo 'Commit...'
 
 echo 'Checks...'
 
-. $cix/java/lib/checks_unstable.sh --build_variant 'unstable'
+. $cix/java/lib/checks_unstable.sh
 
 #
 
