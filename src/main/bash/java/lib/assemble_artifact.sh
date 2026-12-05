@@ -18,7 +18,7 @@ done
     gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Jar" \
  && gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Source" \
  && gradle --project-dir "${CIX_WORKDIR}" "lib:assemble${CIX_BUILD_VARIANT^}Pom" \
- || . $checks/fail.sh "Assemble \"${CIX_BUILD_VARIANT}\" error!"
+ || . $checks/fail.sh "Assemble \"${CIX_BUILD_VARIANT}\" artifact error!"
 
 #
 

@@ -26,6 +26,15 @@ echo 'Merge...'
 
 #
 
+echo 'Assemble...'
+
+. $cix/java/lib/assemble_metadata.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --build_variant 'release'
+. $cix/java/lib/assemble_artifact.sh --build_variant 'release'
+. $cix/java/lib/assemble_docs.sh --build_variant 'release'
+. $cix/java/lib/jar_sign.sh --signing_password_src SIGNING_PASSWORD
+
+#
+
 echo 'Not implemented!' >&2; exit 1 # todo
 
 #
