@@ -35,6 +35,12 @@ echo 'Assemble...'
 
 #
 
+echo 'Commit...'
+
+. $cix/java/lib/commit.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_branch "${VCS_DST_BRANCH}"
+
+#
+
 echo 'Not implemented!' >&2; exit 1 # todo
 
 #
