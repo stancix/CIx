@@ -51,6 +51,10 @@ echo 'Push...'
 
 . $cix/gh/push.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --worker_pat_src GH_WORKER_PAT
 
+echo 'Deploy...'
+
+. $cix/java/lib/mvn_deploy.sh --user "${MVN_USER}" --password_src MVN_PASSWORD
+
 #
 
 echo 'Not implemented!' >&2; exit 1 # todo

@@ -54,7 +54,7 @@ echo 'Push...'
 
 echo 'Deploy...'
 
-. $cix/java/lib/mvn_deploy.sh --user "${MVN_SNAPSHOT_USER}" --password_src MVN_SNAPSHOT_PASSWORD
+. $cix/java/lib/mvn_deploy_snapshot.sh --user "${MVN_SNAPSHOT_USER}" --password_src MVN_SNAPSHOT_PASSWORD
 
 echo 'Release...'
 
