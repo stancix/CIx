@@ -53,7 +53,7 @@ echo 'Push...'
 
 echo 'Deploy...'
 
-. $cix/java/lib/mvn_deploy.sh --user "${MVN_USER}" --password_src MVN_PASSWORD
+. $cix/java/lib/mvn_deploy.sh --gpg_password_src GPG_PASSWORD --password_src MVN_PASSWORD --user "${MVN_USER}"
 
 #
 
