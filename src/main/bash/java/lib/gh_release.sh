@@ -80,14 +80,10 @@ SUBJECT="${CIX_WORKDIR}/lib/build/libs/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.j
 openssl ts -query -data "${SUBJECT}.sig" -sha256 -cert -out "${SUBJECT}.sig.tsq" \
  || . $checks/fail.sh "Get \"${SUBJECT}.sig.tsq\" error!"
 
-HTTP_CODE="$(curl -m 8 -w '%{http_code}' \
- --url 'https://freetsa.org/files/cacert.pem' \
- --output "${CIX_SHARED}/tsa.pem")" \
- && $checks/ints/eq.sh "${HTTP_CODE}" '200' \
- || . $checks/fail.sh "Get \"${CIX_SHARED}/tsa.pem\" error!"
+. $checks/files/not_empty.sh "${CIX_SHARED}/tsa.pem"
 
 HTTP_CODE="$(curl -m 8 -w '%{http_code}' \
- --url 'https://freetsa.org/tsr' \
+ --url "$(cat "${CIX_SHARED}/tsa_url.txt")" \
  --header 'Content-Type: application/timestamp-query' \
  --data-binary "@${SUBJECT}.sig.tsq" \
  --output "${SUBJECT}.sig.tsr")" \
@@ -145,6 +141,10 @@ rm "${CIX_UPLOAD_DST}"
 rm "${CIX_UPLOAD_DST}"
 . $ghx/releases/upload.sh "${CIX_REP_OWNER}" "${CIX_REP_NAME}" "${CIX_WORKER_PAT_SRC}" "${CIX_RELEASE_ID}" \
  "${CIX_ASSET_PATH}.sig.tsr" "${CIX_ASSET_NAME}.sig.tsr" "${CIX_UPLOAD_DST}"
+
+rm "${CIX_UPLOAD_DST}"
+. $ghx/releases/upload.sh "${CIX_REP_OWNER}" "${CIX_REP_NAME}" "${CIX_WORKER_PAT_SRC}" "${CIX_RELEASE_ID}" \
+ "${CIX_SHARED}/tsa.pem" 'tsa.pem' "${CIX_UPLOAD_DST}"
 
 CIX_ASSET_NAME="${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}-sources.jar"
 CIX_ASSET_PATH="${CIX_WORKDIR}/lib/build/libs/${CIX_ASSET_NAME}"
