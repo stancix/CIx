@@ -47,6 +47,12 @@ echo 'Checks...'
 
 #
 
+echo 'Push...'
+
+. $cix/gh/push.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --worker_pat_src GH_WORKER_PAT
+
+#
+
 echo 'Not implemented!' >&2; exit 1 # todo
 
 #
