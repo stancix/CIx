@@ -53,8 +53,8 @@ done
 
 #
 
-(set -x; '.excluded/mvn'; \
- zip -Xqr9 "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" *; \
+(set -x; cd '.excluded/mvn' \
+ && zip -Xqr9 "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" *; \
  CIX_CODE="$?"; cd "${CIX_WORKDIR}"; \
  $checks/ints/eq.sh "${CIX_CODE}" 0) \
  || . $checks/fail.sh 'Zip error!'
@@ -64,16 +64,16 @@ done
 CIX_MVN_URL='https://central.sonatype.com'
 
 CIX_MVN_PUB_TYPE='AUTOMATIC'
-TOKEN="$(printf "${MVN_USER}:${MVN_PASSWORD}" | base64)"
 
-HTTP_CODE=$(curl -m 32 -w '%{http_code}' \
+HTTP_CODE=$(curl -m 32 -w '%{http_code}' -X POST \
  --url "${CIX_MVN_URL}/api/v1/publisher/upload?name=${CIX_BUILD_VERSION}&publishingType=${CIX_MVN_PUB_TYPE}" \
  --form bundle=@".excluded/mvn/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" \
+ --header @<(printf 'Authorization: Bearer %s' "$(printf '%s' "${CIX_MVN_USER}:${!CIX_MVN_PASSWORD_SRC}" | base64 -w0)") \
  --output /dev/null)
 
 if [[ $? -ne 0 ]]; then
  echo "Request \"${CIX_MVN_URL}\" error!" >&2; exit 1
-elif [[ "${HTTP_CODE}" != '200' ]]; then
+elif [[ "${HTTP_CODE}" != '201' ]]; then
  echo "Response \"${CIX_MVN_URL}\" error!" >&2; exit 1
 fi
 
