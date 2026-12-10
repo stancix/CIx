@@ -41,6 +41,10 @@ mkdir -p "${CIX_DST}"
 
 #
 
+#. $mt/secrets/sign/gpg.sh       "${DST_DIR}/${it}" "${GPG_KEY_ID}" "${GPG_PASSWORD}" # todo
+#. $mt/secrets/sign/gpg/check.sh "${DST_DIR}/${it}" "${GPG_KEY_ID}" # todo
+
+CIX_TMP="$(mktemp)"
 for it in \
  "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.jar" \
  "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}-sources.jar" \
@@ -49,7 +53,14 @@ for it in \
  ; do cp "${CIX_SRC}/${it}" "${CIX_DST}/${it}" \
   || . $checks/fail.sh "Copy \"${CIX_SRC}/${it}\" error!"
  . $checks/files/not_empty.sh "${CIX_DST}/${it}"
+ openssl dgst -md5 -binary "${CIX_DST}/${it}" > "${CIX_TMP}" \
+  && xxd -ps -c 32 -l 32 "${CIX_TMP}" > "${CIX_DST}/${it}.md5" \
+  || . $checks/fail.sh "MD5 \"${CIX_SRC}/${it}\" error!"
+ openssl dgst -sha1 -binary "${CIX_DST}/${it}" > "${CIX_TMP}" \
+  && xxd -ps -c 40 -l 40 "${CIX_TMP}" > "${CIX_DST}/${it}.sha1" \
+  || . $checks/fail.sh "SHA1 \"${CIX_SRC}/${it}\" error!"
 done
+rm "${CIX_TMP}"
 
 #
 
@@ -76,9 +87,5 @@ if [[ $? -ne 0 ]]; then
 elif [[ "${HTTP_CODE}" != '201' ]]; then
  echo "Response \"${CIX_MVN_URL}\" error!" >&2; exit 1
 fi
-
-#
-
-echo 'Not implemented!' >&2; exit 1 # todo
 
 #
