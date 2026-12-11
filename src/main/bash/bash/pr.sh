@@ -1,8 +1,16 @@
 #!/usr/local/bin/bash
 
+#
+
 echo 'Check rates...'
 
 . $cix/gh/check_rates.sh
+
+echo 'Check TSA...'
+
+. $cix/tsa/check_tsa.sh
+
+#
 
 echo 'Init...'
 
