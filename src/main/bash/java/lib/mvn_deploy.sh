@@ -89,12 +89,14 @@ HTTP_CODE=$(curl -m 32 -w '%{http_code}' -X POST \
  --url "${CIX_MVN_URL}/api/v1/publisher/upload?name=${CIX_BUILD_VERSION}&publishingType=${CIX_MVN_PUB_TYPE}" \
  --form bundle=@".excluded/mvn/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" \
  --header @<(printf 'Authorization: Bearer %s' "$(printf '%s' "${CIX_MVN_USER}:${!CIX_MVN_PASSWORD_SRC}" | base64 -w0)") \
- --output /dev/null)
+ --output "${CIX_SHARED}/mvn_deploy_response.json")
 
 if [[ $? -ne 0 ]]; then
  echo "Request \"${CIX_MVN_URL}\" error!" >&2; exit 1
 elif [[ "${HTTP_CODE}" != '201' ]]; then
- echo "Response \"${CIX_MVN_URL}\" error!" >&2; exit 1
+ yq . "${CIX_SHARED}/mvn_deploy_response.json"
+ echo "Response \"${CIX_MVN_URL}\" error(${HTTP_CODE})!" >&2
+ exit 1
 fi
 
 #
