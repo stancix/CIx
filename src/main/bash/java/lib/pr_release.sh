@@ -6,8 +6,6 @@ echo 'Check rates...'
 
 . $cix/gh/check_rates.sh
 
-#
-
 echo 'Check TSA...'
 
 . $cix/tsa/check_tsa.sh
@@ -56,6 +54,10 @@ echo 'Checks...'
 echo 'Push...'
 
 . $cix/gh/push.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --worker_pat_src GH_WORKER_PAT
+
+echo 'Docs push...'
+
+. $cix/java/lib/docs_push.sh --build_variant 'release' --rep_name "${VCS_REP_NAME}" --rep_owner "${VCS_REP_OWNER}" --worker_pat_src GH_WORKER_PAT
 
 echo 'Deploy...'
 
