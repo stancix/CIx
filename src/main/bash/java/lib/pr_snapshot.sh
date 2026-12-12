@@ -70,6 +70,6 @@ echo 'Release...'
 
 echo 'Message...'
 
-. $cix/java/lib/message.sh --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --src_commit "${VCS_SRC_COMMIT}" --dst_commit "${VCS_DST_COMMIT}" --bot_id "${WORKER_BOT_ID}" --bot_secret_src WORKER_BOT_SECRET --chat_id "${WORKER_CHAT_ID}"
+. $cix/java/lib/message.sh --build_variant 'snapshot' --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --src_commit "${VCS_SRC_COMMIT}" --dst_commit "${VCS_DST_COMMIT}" --bot_id "${WORKER_BOT_ID}" --bot_secret_src WORKER_BOT_SECRET --chat_id "${WORKER_CHAT_ID}"
 
 #
