@@ -133,10 +133,11 @@ fi
 #
 
 SUBJECT="${CIX_DOCS_PATH}/docs/${CIX_BUILD_VERSION}/index.html"
-. $checks/files/not_exists.sh "${SUBJECT}"
+$checks/files/exists.sh "${SUBJECT}" \
+ && . $checks/fail.sh 'Docs version error!'
 
-mkdir "${DOCS_PATH}/docs"
-cp -r "${CIX_WORKDIR}/lib/build/docs/${CIX_BUILD_VARIANT}" "${DOCS_PATH}/docs/${CIX_BUILD_VERSION}" \
+mkdir -p "${CIX_DOCS_PATH}/docs" || exit 1
+cp -r "${CIX_WORKDIR}/lib/build/docs/${CIX_BUILD_VARIANT}" "${CIX_DOCS_PATH}/docs/${CIX_BUILD_VERSION}" \
  || . $checks/fail.sh 'Copy docs error!'
 
 #
