@@ -38,9 +38,8 @@ CIX_GROUP_MVN="${CIX_GROUP_ID//.//}"
 #
 
 CIX_SRC='lib/build/libs'
-CIX_DST=".excluded/mvn/${CIX_GROUP_MVN}/${CIX_ARTIFACT_ID}/${CIX_BUILD_VERSION}"
-rm -rf '.excluded/mvn'
-mkdir -p "${CIX_DST}"
+CIX_DST="${CIX_SHARED}/mvn/${CIX_GROUP_MVN}/${CIX_ARTIFACT_ID}/${CIX_BUILD_VERSION}"
+mkdir -p "${CIX_DST}" || exit 1
 
 #
 
@@ -56,7 +55,7 @@ for it in \
  "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}-sources.jar" \
  "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.pom" \
  "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}-javadoc.jar" \
- ; do cp "${CIX_SRC}/${it}" "${CIX_DST}/${it}" \
+ ; do cp "${CIX_WORKDIR}/${CIX_SRC}/${it}" "${CIX_DST}/${it}" \
   || . $checks/fail.sh "Copy \"${CIX_SRC}/${it}\" error!"
  . $checks/files/not_empty.sh "${CIX_DST}/${it}"
  openssl dgst -md5 -binary "${CIX_DST}/${it}" > "${CIX_TMP}" \
@@ -73,10 +72,8 @@ rm "${CIX_TMP}"
 
 #
 
-(set -x; cd '.excluded/mvn' \
- && zip -Xqr9 "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" *; \
- CIX_CODE="$?"; cd "${CIX_WORKDIR}"; \
- $checks/ints/eq.sh "${CIX_CODE}" 0) \
+(set -x; cd "${CIX_SHARED}/mvn/" \
+ && zip -Xqr9 "${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" *) \
  || . $checks/fail.sh 'Zip error!'
 
 #
@@ -87,7 +84,7 @@ CIX_MVN_PUB_TYPE='AUTOMATIC'
 
 HTTP_CODE=$(curl -m 32 -w '%{http_code}' -X POST \
  --url "${CIX_MVN_URL}/api/v1/publisher/upload?name=${CIX_BUILD_VERSION}&publishingType=${CIX_MVN_PUB_TYPE}" \
- --form bundle=@".excluded/mvn/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" \
+ --form bundle=@"${CIX_SHARED}/mvn/${CIX_ARTIFACT_ID}-${CIX_BUILD_VERSION}.zip" \
  --header @<(printf 'Authorization: Bearer %s' "$(printf '%s' "${CIX_MVN_USER}:${!CIX_MVN_PASSWORD_SRC}" | base64 -w0)") \
  --output "${CIX_SHARED}/mvn_deploy_response.json")
 

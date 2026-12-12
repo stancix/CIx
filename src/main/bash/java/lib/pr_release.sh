@@ -65,6 +65,12 @@ echo 'Deploy...'
 
 #
 
+echo 'GitHub release...'
+
+. $cix/java/lib/gh_release.sh --build_variant 'release' --rep_owner "${VCS_REP_OWNER}" --rep_name "${VCS_REP_NAME}" --dst_commit "${VCS_DST_COMMIT}" --worker_pat_src GH_WORKER_PAT --signing_password_src SIGNING_PASSWORD
+
+#
+
 echo 'Not implemented!' >&2; exit 1 # todo
 
 #
