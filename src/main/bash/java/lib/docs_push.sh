@@ -132,6 +132,28 @@ fi
 
 #
 
-echo 'Not implemented!' >&2; exit 1 # todo
+SUBJECT="${CIX_DOCS_PATH}/docs/${CIX_BUILD_VERSION}/index.html"
+. $checks/files/not_exists.sh "${SUBJECT}"
+
+mkdir "${DOCS_PATH}/docs"
+cp -r "${CIX_WORKDIR}/lib/build/docs/${CIX_BUILD_VARIANT}" "${DOCS_PATH}/docs/${CIX_BUILD_VERSION}" \
+ || . $checks/fail.sh 'Copy docs error!'
+
+#
+
+git -C "${CIX_DOCS_PATH}" add . \
+ || . $checks/fail.sh 'Git add error!'
+
+GPG_HOMEDIR="${CIX_SHARED}/.gnupg" \
+ git -C "${CIX_DOCS_PATH}" commit -S -m "${CIX_COMMIT_MESSAGE}" \
+ || . $checks/fail.sh 'Git sign commit error!'
+
+GPG_HOMEDIR="${CIX_SHARED}/.gnupg" \
+ git -C "${CIX_DOCS_PATH}" tag -s "${CIX_COMMIT_TAG}" -m "${CIX_COMMIT_MESSAGE}" \
+ || . $checks/fail.sh 'Git sign tag error!'
+
+git -C "${CIX_DOCS_PATH}" -c http.extraHeader="$(printf 'Authorization: Basic %s' "$(printf 'x-access-token:%s' "${!CIX_WORKER_PAT_SRC}" | base64 -w0)")" \
+ push --follow-tags \
+ || . $checks/fail.sh 'Push error!'
 
 #
