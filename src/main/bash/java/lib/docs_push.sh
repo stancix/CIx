@@ -89,11 +89,45 @@ SUBJECT="${CIX_SHARED}/gh_gpg_keys.json"
 CIX_WORKER_KEY_ID="$(yq -Mer '.[0].key_id' "${SUBJECT}")" \
  || . $checks/fail.sh 'Get GPG key ID error!'
 
-git -C "${CIX_WORKDIR}" config gpg.program '/usr/local/bin/gpg_loopback.sh' \
+git -C "${CIX_DOCS_PATH}" config gpg.program '/usr/local/bin/gpg_loopback.sh' \
  || . $checks/fail.sh 'Git config GPG program error!'
 
-git -C "${CIX_WORKDIR}" config user.signingkey "${CIX_WORKER_KEY_ID}" \
+git -C "${CIX_DOCS_PATH}" config user.signingkey "${CIX_WORKER_KEY_ID}" \
  || . $checks/fail.sh 'Git config GPG key error!'
+
+#
+
+CIX_DOCS_BRANCH='gh-pages'
+
+GITHUBX_API='https://api.github.com'
+GITHUBX_API_VERSION='2026-03-10'
+HTTP_CODE=$(curl -m 8 -w '%{http_code}' \
+ "${GITHUBX_API}/repos/${CIX_REP_OWNER}/${CIX_REP_NAME}/git/ref/branch/${CIX_DOCS_BRANCH}" \
+ --header 'Accept: application/vnd.github+json' \
+ --header "X-GitHub-Api-Version: ${GITHUBX_API_VERSION}" \
+ -o /dev/null 2>/dev/null)
+
+if [[ $? != 0 ]]; then
+ echo 'Request error!' >&2; exit 1
+elif [[ "${HTTP_CODE}" == '200' ]]; then
+ git -C "${CIX_DOCS_PATH}" fetch origin "${CIX_DOCS_BRANCH}" --quiet \
+  || . $checks/fail.sh "Git fetch \"${CIX_DOCS_BRANCH}\" error!"
+ git -C "${CIX_DOCS_PATH}" switch "${CIX_DOCS_BRANCH}" --quiet \
+  || . $checks/fail.sh "Git switch \"${CIX_DOCS_BRANCH}\" error!"
+elif [[ "${HTTP_CODE}" == '404' ]]; then
+ git -C "${CIX_DOCS_PATH}" checkout --orphan "${CIX_DOCS_BRANCH}" --quiet \
+  || . $checks/fail.sh "Git checkout \"${CIX_DOCS_BRANCH}\" error!"
+ printf '%s' "${CIX_REP_NAME}" > "${CIX_DOCS_PATH}/index.html" || exit 1
+ git -C "${CIX_DOCS_PATH}" add "${CIX_DOCS_PATH}/index.html" \
+  || . $checks/fail.sh 'Git add error!'
+ GPG_HOMEDIR="${CIX_SHARED}/.gnupg" \
+  git -C "${CIX_DOCS_PATH}" commit -S -m 'init pages' \
+  || . $checks/fail.sh 'Git sign commit error!'
+ git -C "${CIX_DOCS_PATH}" -c http.extraHeader="$(printf 'Authorization: Basic %s' "$(printf 'x-access-token:%s' "${!CIX_WORKER_PAT_SRC}" | base64 -w0)")" push \
+  || . $checks/fail.sh 'Push error!'
+else
+ echo 'Response error!' >&2; exit 1
+fi
 
 #
 
