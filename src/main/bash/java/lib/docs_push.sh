@@ -132,9 +132,14 @@ fi
 
 #
 
-SUBJECT="${CIX_DOCS_PATH}/docs/${CIX_BUILD_VERSION}/index.html"
-$checks/files/exists.sh "${SUBJECT}" \
- && . $checks/fail.sh 'Docs version error!'
+CHECKS_PATH="${CIX_DOCS_PATH}/docs/${CIX_BUILD_VERSION}"
+if [[ -L "${CHECKS_PATH}" ]]; then
+ echo "\"${CHECKS_PATH}\" is a symlink!" >&2; exit 1
+elif [[ -e "${CHECKS_PATH}" ]]; then
+ if [[ ! -d "${CHECKS_PATH}" ]]; then
+  echo "\"${CHECKS_PATH}\" is not a dir!" >&2; exit 1; fi
+ echo 'Docs version error!' >&2; exit 1
+fi
 
 mkdir -p "${CIX_DOCS_PATH}/docs" || exit 1
 cp -r "${CIX_WORKDIR}/lib/build/docs/${CIX_BUILD_VARIANT}" "${CIX_DOCS_PATH}/docs/${CIX_BUILD_VERSION}" \
