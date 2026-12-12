@@ -102,7 +102,7 @@ CIX_DOCS_BRANCH='gh-pages'
 GITHUBX_API='https://api.github.com'
 GITHUBX_API_VERSION='2026-03-10'
 HTTP_CODE=$(curl -m 8 -w '%{http_code}' \
- "${GITHUBX_API}/repos/${CIX_REP_OWNER}/${CIX_REP_NAME}/git/ref/branch/${CIX_DOCS_BRANCH}" \
+ "${GITHUBX_API}/repos/${CIX_REP_OWNER}/${CIX_REP_NAME}/git/ref/heads/${CIX_DOCS_BRANCH}" \
  --header 'Accept: application/vnd.github+json' \
  --header "X-GitHub-Api-Version: ${GITHUBX_API_VERSION}" \
  -o /dev/null 2>/dev/null)
@@ -123,7 +123,8 @@ elif [[ "${HTTP_CODE}" == '404' ]]; then
  GPG_HOMEDIR="${CIX_SHARED}/.gnupg" \
   git -C "${CIX_DOCS_PATH}" commit -S -m 'init pages' \
   || . $checks/fail.sh 'Git sign commit error!'
- git -C "${CIX_DOCS_PATH}" -c http.extraHeader="$(printf 'Authorization: Basic %s' "$(printf 'x-access-token:%s' "${!CIX_WORKER_PAT_SRC}" | base64 -w0)")" push \
+ git -C "${CIX_DOCS_PATH}" -c http.extraHeader="$(printf 'Authorization: Basic %s' "$(printf 'x-access-token:%s' "${!CIX_WORKER_PAT_SRC}" | base64 -w0)")" \
+  push -u origin "${CIX_DOCS_BRANCH}" \
   || . $checks/fail.sh 'Push error!'
 else
  echo 'Response error!' >&2; exit 1
