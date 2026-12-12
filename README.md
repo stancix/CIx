@@ -31,8 +31,8 @@ TMP_PATH="$(mktemp)" \
 
 ## Unstable
 
-`0.5.5-UNSTABLE`
-| [GitHub](https://github.com/stancix/CIx/releases/tag/0.5.5-UNSTABLE)
+`0.5.6-UNSTABLE`
+| [GitHub](https://github.com/stancix/CIx/releases/tag/0.5.6-UNSTABLE)
 | [Key](https://stanprojects.github.io/src/main/res/stanprojects_debug.pub)
 
 ### Build and Install
@@ -40,17 +40,17 @@ TMP_PATH="$(mktemp)" \
 ```
 ./assemble.sh --build_variant 'unstable' \
  && ./src/test/bash/checks.sh --build_variant 'unstable' \
- && mkdir '/opt/CIx-0.5.5-UNSTABLE/' \
- && tar -xf './build/tar/CIx-0.5.5-UNSTABLE.tar.gz' -C '/opt/CIx-0.5.5-UNSTABLE/'
+ && mkdir '/opt/CIx-0.5.6-UNSTABLE/' \
+ && tar -xf './build/tar/CIx-0.5.6-UNSTABLE.tar.gz' -C '/opt/CIx-0.5.6-UNSTABLE/'
 ```
 
 ### Download and Install
 
 ```
 TMP_PATH="$(mktemp)" \
- && curl -m 32 -f -L 'https://github.com/stancix/CIx/releases/download/0.5.5-UNSTABLE/CIx-0.5.5-UNSTABLE.tar.gz' -o "${TMP_PATH}" \
- && mkdir '/opt/CIx-0.5.5-UNSTABLE/' \
- && tar -xf "${TMP_PATH}" -C '/opt/CIx-0.5.5-UNSTABLE/' && rm "${TMP_PATH}"
+ && curl -m 32 -f -L 'https://github.com/stancix/CIx/releases/download/0.5.6-UNSTABLE/CIx-0.5.6-UNSTABLE.tar.gz' -o "${TMP_PATH}" \
+ && mkdir '/opt/CIx-0.5.6-UNSTABLE/' \
+ && tar -xf "${TMP_PATH}" -C '/opt/CIx-0.5.6-UNSTABLE/' && rm "${TMP_PATH}"
 ```
 
 ---
