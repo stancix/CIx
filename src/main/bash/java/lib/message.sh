@@ -56,8 +56,6 @@ CIX_RESULT_COMMIT="$(yq -Mer '.sha' "${SUBJECT}" 2> /dev/null)" \
 
 #
 
-. $checks/strings/require.sh CIX_BOT_ID CIX_CHAT_ID
-
 CIX_REP_OWNER_URL="https://github.com/${CIX_REP_OWNER}"
 CIX_REP_URL="https://github.com/${CIX_REP_OWNER}/${CIX_REP_NAME}"
 
