@@ -33,16 +33,16 @@ SUBJECT="${CIX_WORKDIR}/build/yml/metadata.yml"
 
 #
 
-ACTUAL_BUILD_VARIANT="$(yq -Mer '.build.variant' "${SUBJECT}" 2> /dev/null)" \
+ACTUAL_BUILD_VARIANT="$(yq -Mer -p=yml -o=json '.build.variant' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get variant error!'
 
-ACTUAL_REP_OWNER="$(yq -Mer '.repository.owner' "${SUBJECT}" 2> /dev/null)" \
+ACTUAL_REP_OWNER="$(yq -Mer -p=yml -o=json '.repository.owner' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get repository owner error!'
 
-ACTUAL_REP_NAME="$(yq -Mer '.repository.name' "${SUBJECT}" 2> /dev/null)" \
+ACTUAL_REP_NAME="$(yq -Mer -p=yml -o=json '.repository.name' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get repository name error!'
 
-ACTUAL_ALIAS="$(yq -Mer '.signing.alias' "${SUBJECT}" 2> /dev/null)" \
+ACTUAL_ALIAS="$(yq -Mer -p=yml -o=json '.signing.alias' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get signing alias error!'
 
 . $checks/strings/eq.sh "${ACTUAL_BUILD_VARIANT}" "${CIX_BUILD_VARIANT}"
@@ -60,7 +60,7 @@ CIX_PUBLIC_KEY="${CIX_SHARED}/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub"
 
 #
 
-CIX_BUILD_VERSION="$(yq -Mer '.build.version' "${SUBJECT}" 2> /dev/null)" \
+CIX_BUILD_VERSION="$(yq -Mer -p=yml -o=json '.build.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
 
 SUBJECT="${CIX_WORKDIR}/build/tar/${CIX_REP_NAME}-${CIX_BUILD_VERSION}.tar.gz"
