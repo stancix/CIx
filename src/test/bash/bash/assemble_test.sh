@@ -42,6 +42,20 @@ chmod +x "${CIX_WORKDIR}/assemble.sh"
 
 :> "${STDOUT}"
 :> "${STDERR}"
+rm -rf "${CIX_WORKDIR}/build/"
+PATH="${mocks}/curl/bin:${PATH}" \
+ CIX_WORKDIR="${CIX_WORKDIR}" \
+ MOCKS_CURL_HTTP_CODE=500 \
+ "${SCRIPT}" --rep_owner "${TEST_REP_OWNER}" --rep_name "${TEST_REP_NAME}" --build_variant "${TEST_VARIANT}" --signing_alias "${TEST_ALIAS}" > "${STDOUT}" 2> "${STDERR}"
+. $asserts/ints/eq.sh "${SCRIPT}" "$?" 1
+. $asserts/files/empty.sh "${STDOUT}"
+. $asserts/files/equals.sh "${STDERR}" 'Check signing group error!'$'\n'
+
+#
+
+:> "${STDOUT}"
+:> "${STDERR}"
+rm -rf "${CIX_WORKDIR}/build/"
 PATH="${mocks}/curl/bin:${PATH}" \
  CIX_WORKDIR="${CIX_WORKDIR}" \
  MOCKS_CURL_HTTP_CODE=200 \
@@ -49,9 +63,9 @@ PATH="${mocks}/curl/bin:${PATH}" \
 . $asserts/ints/eq.sh "${SCRIPT}" "$?" 0
 . $asserts/files/empty.sh "${STDOUT}"
 . $asserts/files/empty.sh "${STDERR}"
-rm -rf "${CIX_WORKDIR}"
 
 #
 
+rm -rf "${CIX_WORKDIR}"
 rm "${STDOUT}"
 rm "${STDERR}"
