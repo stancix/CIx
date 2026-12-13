@@ -1,8 +1,16 @@
 #!/usr/local/bin/bash
 
+#
+
 echo 'Check rates...'
 
 . $cix/gh/check_rates.sh
+
+echo 'Check TSA...'
+
+. $cix/tsa/check_tsa.sh
+
+#
 
 echo 'Init...'
 
@@ -10,7 +18,7 @@ echo 'Init...'
 
 echo 'Checkout...'
 
-. $cix/git/checkout.sh --src_commit "${VCS_SRC_COMMIT}" --dst_branch "${VCS_DST_BRANCH}"
+. $cix/git/checkout.sh --dst_branch "${VCS_DST_BRANCH}" --dst_commit "${VCS_DST_COMMIT}" --src_commit "${VCS_SRC_COMMIT}"
 
 echo 'Config...'
 
