@@ -55,8 +55,11 @@ ACTUAL_ALIAS="$(yq -Mer -p=yml -o=json '.signing.alias' "${SUBJECT}" 2> /dev/nul
 CIX_SIGNING_GROUP="$(yq -Mer -p=yml -o=json '.signing.group' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get signing group error!'
 
-CIX_PUBLIC_KEY="${CIX_SHARED}/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub"
-. $ghx/pages/file.sh "${CIX_SIGNING_GROUP}" "src/main/res/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub" "${CIX_PUBLIC_KEY}"
+HTTP_CODE="$(curl -m 8 -w '%{http_code}' \
+ --url "https://${CIX_SIGNING_GROUP}.github.io/src/main/res/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub" \
+ --output /dev/null 2> /dev/null)" \
+ && $checks/ints/eq.sh "${HTTP_CODE}" '200' \
+ || . $checks/fail.sh 'Check signing group error!'
 
 #
 

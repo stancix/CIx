@@ -40,29 +40,16 @@ chmod +x "${CIX_WORKDIR}/assemble.sh"
 
 #
 
-ghx="$(mktemp -d)" \
- && mkdir "${ghx}/pages" \
- && printf '%s' 'printf "%s" "foo" > "$3"' > "${ghx}/pages/file.sh" \
- && chmod +x "${ghx}/pages/file.sh" \
- || exit 1
-
-#
-
 :> "${STDOUT}"
 :> "${STDERR}"
-CIX_SHARED="$(mktemp -d)"
-. $asserts/files/not_exists.sh "${CIX_SHARED}/${TEST_GROUP}_${TEST_ALIAS}.pub"
-ghx="${ghx}" \
- CIX_SHARED="${CIX_SHARED}" \
+PATH="${mocks}/curl/bin:${PATH}" \
  CIX_WORKDIR="${CIX_WORKDIR}" \
+ MOCKS_CURL_HTTP_CODE=200 \
  "${SCRIPT}" --rep_owner "${TEST_REP_OWNER}" --rep_name "${TEST_REP_NAME}" --build_variant "${TEST_VARIANT}" --signing_alias "${TEST_ALIAS}" > "${STDOUT}" 2> "${STDERR}"
 . $asserts/ints/eq.sh "${SCRIPT}" "$?" 0
 . $asserts/files/empty.sh "${STDOUT}"
 . $asserts/files/empty.sh "${STDERR}"
-. $asserts/files/not_empty.sh "${CIX_SHARED}/${TEST_GROUP}_${TEST_ALIAS}.pub"
 rm -rf "${CIX_WORKDIR}"
-rm -rf "${CIX_SHARED}"
-rm -rf "${ghx}"
 
 #
 
