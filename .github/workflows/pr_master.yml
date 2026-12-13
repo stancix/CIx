@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     container:
-      image: docker.io/kepocnhh/cix-bash-amd64@sha256:11571b7aa6992a01a6cf1c9e3862b517959c7ba19452ed6715d9fbab9bcb64bb
+      image: docker.io/kepocnhh/cix-bash-amd64@sha256:02780f0105c8c3969ff7ce1b30fed4328a8f2c75abf27e74e82da6e6ce39f6e8
     defaults:
       run:
         working-directory: /home/worker/.local/src/cix
@@ -31,5 +31,5 @@ jobs:
           SIGNING_KEYS: '${{secrets.SIGNING_KEYS_RELEASE}}'
         run: |
           printf '%s' "${SIGNING_KEYS}" | base64 -d > "${CIX_SHARED}/${SIGNING_ALIAS}.pkcs12"
-          printf '%s' "${GPG_WORKER_KEY}" > ${CIX_SHARED}/key.gpg
+          printf '%s' "${GPG_WORKER_KEY}" > "${CIX_SHARED}/key.gpg"
       - run: $cix/bash/pr.sh
