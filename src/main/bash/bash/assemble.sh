@@ -50,6 +50,16 @@ ACTUAL_ALIAS="$(yq -Mer '.signing.alias' "${SUBJECT}" 2> /dev/null)" \
 . $checks/strings/eq.sh "${ACTUAL_REP_NAME}" "${CIX_REP_NAME}"
 . $checks/strings/eq.sh "${ACTUAL_ALIAS}" "${CIX_SIGNING_ALIAS}"
 
+#
+
+CIX_SIGNING_GROUP="$(yq -Mer -p=yml -o=json '.signing.group' "${SUBJECT}" 2> /dev/null)" \
+ || . $checks/fail.sh 'Get signing group error!'
+
+CIX_PUBLIC_KEY="${CIX_SHARED}/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub"
+. $ghx/pages/file.sh "${CIX_SIGNING_GROUP}" "src/main/res/${CIX_SIGNING_GROUP}_${CIX_SIGNING_ALIAS}.pub" "${CIX_PUBLIC_KEY}"
+
+#
+
 CIX_BUILD_VERSION="$(yq -Mer '.build.version' "${SUBJECT}" 2> /dev/null)" \
  || . $checks/fail.sh 'Get version error!'
 
