@@ -21,7 +21,7 @@ TEST_VERSION='testversion'
 TEST_ALIAS='testalias'
 TEST_GROUP='testgroup'
 
-CIX_WORKDIR="$(mktemp -d)"
+CIX_WORKDIR="$(mktemp -d)" || exit 1
 
 printf '%s' "\
 [[ '--build_variant' == \"\$1\" ]] || exit 1
